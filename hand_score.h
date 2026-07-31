@@ -1,6 +1,8 @@
 #pragma once
 #include "hand.h"
 
+struct Hand;
+
 int score_one(const Hand&);
 int score_two(const Hand&);
 int score_three(const Hand&);

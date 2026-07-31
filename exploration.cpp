@@ -1,41 +1,6 @@
 #include "exploration.h"
 
-static void StateHash::combine(size_t &h, size_t v)
-{
-    h ^= v + 0x9e3779b9 + (h << 6) + (h >> 2);
-}
-
-size_t StateHash::operator()(const State &state) const
-{
-    size_t h = 0;
-    combine(h, state.cells);
-    for (size_t v : state.hand.dices_freq)
-    {
-        combine(h, v);
-    }
-    combine(h, state.nb_throws);
-    combine(h, state.score_first);
-    return h;
-}
-
-bool MoveExp::operator<(const MoveExp& other) const
-{
-    if (val != other.val) return val < other.val;
-    return move < other.move;
-}
-
-string MoveExp::save_string() const
-{
-    return to_string(move) + "," + to_string(val);
-}
-
-ostream &operator<<(ostream &ost, const MoveExp& move)
-{
-    ost << "move = " << move.move << ", E = " << move.val;
-    return ost;
-}
-
-MoveExp find_state_value(State &state, int depth = 0)
+MoveExp find_state_value(State &state, int depth)
 {
     if (DEBUG)
     {
@@ -128,7 +93,7 @@ MoveExp find_state_value(State &state, int depth = 0)
     return max_value;
 }
 
-MoveExp find_state_value_probabilistic(State &state, int depth = 0)
+MoveExp find_state_value_probabilistic(State &state, int depth)
 {
     if (DEBUG)
     {

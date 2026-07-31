@@ -11,7 +11,7 @@ Hand::Hand(initializer_list<int> values)
     }
 }
 
-Hand::Hand(int n, int v = 0)
+Hand::Hand(int n, int v)
 {
     for (int i = 0; i < n; i++)
     {

@@ -6,7 +6,7 @@ struct Hand
     vector<int> dices_freq = vector<int>(DICE_SIZE+1, 0);
 
     Hand();
-    Hand(initializer_list<int> values)
+    Hand(initializer_list<int> values);
     Hand(int n, int v = 0);
 
     void add_dice(int nb);

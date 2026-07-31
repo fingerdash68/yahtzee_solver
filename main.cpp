@@ -1,3 +1,10 @@
+#include <bits/stdc++.h>
+#include "hand.h"
+#include "state.h"
+#include "exploration.h"
+#include "state_memory.h"
+using namespace std;
+
 void test_calculate()
 {
     cout << "CALCULATING HAND VALUE" << endl;
@@ -77,6 +84,6 @@ void test_load()
 
 int main()
 {
-    // test_calculate();
-    test_load();
+    test_calculate();
+    // test_load();
 }

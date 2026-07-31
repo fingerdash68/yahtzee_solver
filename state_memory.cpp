@@ -1,5 +1,7 @@
 #include "state_memory.h"
 
+unordered_map<State, MoveExp, StateHash> state_memory;
+
 void save_memory_state()
 {
     ofstream fout(SAVE_FILE);

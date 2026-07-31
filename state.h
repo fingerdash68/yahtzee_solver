@@ -1,4 +1,7 @@
 #pragma once
+#include <iostream>
+#include <bitset>
+#include "hand.h"
 
 struct State
 {
@@ -25,3 +28,20 @@ struct State
 };
 
 ostream &operator<<(ostream &ost, const State &state);
+
+struct StateHash
+{
+    static void combine(size_t &h, size_t v);
+    size_t operator()(const State &state) const;
+};
+
+struct MoveExp
+{
+    double val;
+    int move; // -1 for no move, cell number for cell selection, mask for dice selection
+
+    bool operator<(const MoveExp& other) const;
+    string save_string() const;
+};
+
+ostream &operator<<(ostream &ost, const MoveExp& move);

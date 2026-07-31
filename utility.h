@@ -1,8 +1,10 @@
-#pragme once
+#pragma once
 #include <vector>
 #include <algorithm>
 #include <iostream>
+#include <chrono>
 using namespace std;
+using namespace std::chrono;
 
 long long int get_ms();
 void debug_tabs(int depth);
