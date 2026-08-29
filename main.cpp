@@ -3,6 +3,7 @@
 #include "state.h"
 #include "exploration.h"
 #include "state_memory.h"
+#include "statistics.h"
 using namespace std;
 
 void test_calculate()
@@ -12,7 +13,7 @@ void test_calculate()
     cout << "start hand : " << hand << endl;
     State state;
     state.hand = hand;
-    state.cells = 0b00000;
+    state.cells = 0b0000000111111;
     state.nb_throws = 1;
     state.score_first = 0;
     state.score_second = 0;
@@ -59,7 +60,7 @@ void test_calculate()
     cout << "non probabilistic state memory size : " << non_prob_size << endl;
     cout << "execution time : " << tps_fin - tps_dep << "ms" << endl;
 
-    save_memory_state();
+    // save_memory_state();
 }
 
 void test_load()
@@ -82,8 +83,16 @@ void test_load()
     cout << "execution time : " << tps_fin - tps_dep << "ms" << endl;
 }
 
+void test_stats()
+{
+    cout << "SHOWING STATS" << endl;
+    map<int, int> stats_nb_filled = group_by_nb_filled();
+    cout << "grouped by nb filled :" << endl << stats_nb_filled;
+}
+
 int main()
 {
     test_calculate();
     // test_load();
+    test_stats();
 }

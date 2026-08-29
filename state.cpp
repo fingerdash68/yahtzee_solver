@@ -42,6 +42,16 @@ bool State::is_cell_filled(int n) const
     return (cells >> n) & 1;
 }
 
+int State::nb_cells_filled() const
+{
+    int cpt = 0;
+    for (int i = 0; i < NB_CELLS; i++)
+    {
+        cpt += is_cell_filled(i);
+    }
+    return cpt;
+}
+
 void State::fill_cell(int n, int v)
 {
     cells |= (1 << n);

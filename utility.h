@@ -1,8 +1,10 @@
 #pragma once
 #include <vector>
+#include <map>
 #include <algorithm>
 #include <iostream>
 #include <chrono>
+#include <cmath>
 using namespace std;
 using namespace std::chrono;
 
@@ -14,6 +16,29 @@ template <typename T>
 ostream& operator<<(ostream &ost, const vector<T> &tab)
 {
     for (T v : tab) ost << v << " ";
+    return ost;
+}
+
+template <typename T, typename S>
+ostream& operator<<(ostream &ost, const map<T, S> &m)
+{
+    for (const auto& [key, value] : m)
+    {
+        ost << key << " => " << value << endl;
+    }
+    return ost;
+}
+
+template <typename T>
+ostream& operator<<(ostream &ost, const map<T, int> &m)
+{
+    int total = 0, sum = 0;
+    for (const auto& [key, value] : m) total += value;
+    for (const auto& [key, value] : m)
+    {
+        sum += value;
+        ost << key << " => " << value << " (cum." << sum << ", " << round(1000.0*sum/total)/10.0 << "%)" << endl;
+    }
     return ost;
 }
 

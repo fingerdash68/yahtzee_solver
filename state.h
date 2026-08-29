@@ -19,6 +19,8 @@ struct State
     int value() const;
     bool is_cell_filled(int n) const;
 
+    int nb_cells_filled() const;
+
     void fill_cell(int n, int v);
     void empty_cell(int n, int v);
     void reset_hand();
