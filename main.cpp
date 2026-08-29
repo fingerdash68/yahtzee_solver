@@ -13,10 +13,11 @@ void test_calculate()
     cout << "start hand : " << hand << endl;
     State state;
     state.hand = hand;
-    state.cells = 0b0000000111111;
+    state.cells = 0b0000000000000;
     state.nb_throws = 1;
     state.score_first = 0;
     state.score_second = 0;
+    state.can_yahtzee_bonus = true;
     cout << "start state : " << state << endl;
 
     long long int tps_dep = get_ms();

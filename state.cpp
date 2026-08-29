@@ -5,7 +5,10 @@ bool State::operator==(const State &other) const
     return cells == other.cells &&
             hand == other.hand &&
             nb_throws == other.nb_throws &&
-            score_first == other.score_first;
+            ((score_first >= FIRST_COLUMN_BONUS_REQUIREMENT &&
+                other.score_first >= FIRST_COLUMN_BONUS_REQUIREMENT) ||
+                score_first == other.score_first) &&
+            can_yahtzee_bonus == other.can_yahtzee_bonus;
 }
 
 bool State::operator<(const State &other) const
@@ -13,7 +16,9 @@ bool State::operator<(const State &other) const
     if (cells != other.cells) return cells < other.cells;
     if (nb_throws != other.nb_throws) return nb_throws < other.nb_throws;
     if (!(hand == other.hand)) return hand < other.hand;
-    if (score_first != other.score_first) return score_first < other.score_first;
+    if (score_first <= FIRST_COLUMN_BONUS_REQUIREMENT && other.score_first <= FIRST_COLUMN_BONUS_REQUIREMENT
+        && score_first != other.score_first) return score_first < other.score_first;
+    if (can_yahtzee_bonus != other.can_yahtzee_bonus) return can_yahtzee_bonus < other.can_yahtzee_bonus;
     return score_second < other.score_second;
 }
 
@@ -96,7 +101,8 @@ string State::save_string() const
 ostream &operator<<(ostream &ost, const State &state)
 {
     ost << "(cells = " << bitset<NB_CELLS>(state.cells) << ", hand = " << state.hand << ", throw = "
-        << state.nb_throws << ", score = " << state.score_first << "/" << state.score_second << ")";
+        << state.nb_throws << ", score = " << state.score_first << "/" << state.score_second
+        << ", yahtzee_bonus = " << state.can_yahtzee_bonus << ")";
     return ost;
 }
 
@@ -114,7 +120,8 @@ size_t StateHash::operator()(const State &state) const
         combine(h, v);
     }
     combine(h, state.nb_throws);
-    combine(h, state.score_first);
+    combine(h, min(state.score_first, FIRST_COLUMN_BONUS_REQUIREMENT));
+    combine(h, state.can_yahtzee_bonus);
     return h;
 }
 

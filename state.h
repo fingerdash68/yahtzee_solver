@@ -2,6 +2,7 @@
 #include <iostream>
 #include <bitset>
 #include "hand.h"
+#include "constant.h"
 
 struct State
 {
@@ -10,6 +11,7 @@ struct State
     int nb_throws = 1;
     int score_first = 0; // first column
     int score_second = 0;
+    bool can_yahtzee_bonus = true; // true if the 100 point yahtzee bonus is still possible
 
     bool operator==(const State &other) const;
     bool operator<(const State &other) const;
